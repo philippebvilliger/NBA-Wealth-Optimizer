@@ -543,9 +543,10 @@ def simulate(
     return result, paths, ruin_age
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, max_entries=4)
 def run_simulation(weights, **kwargs):
     return simulate(weights, **kwargs)
+
 
 
 @st.cache_data(show_spinner=False)

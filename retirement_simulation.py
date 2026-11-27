@@ -149,7 +149,8 @@ def simulate_portfolio(
     initial_wealth=None,
     annual_contribution=None,
     inflation=None,
-    return_shift=0.0
+    return_shift=0.0,
+    store_paths=True
 ):
     # Use original assumptions unless the website supplies new values
     current_age = CURRENT_AGE if current_age is None else int(current_age)
@@ -196,9 +197,17 @@ def simulate_portfolio(
 
     rng = np.random.default_rng(seed)
 
+    
     wealth = np.full(n_simulations, initial_wealth, dtype=float)
-    paths = np.zeros((n_simulations, months + 1), dtype=float)
-    paths[:, 0] = initial_wealth
+
+    paths = (
+        np.zeros((n_simulations, months + 1), dtype=float)
+        if store_paths else None
+    )
+
+    if store_paths:
+        paths[:, 0] = initial_wealth
+
 
     ruined = np.zeros(n_simulations, dtype=bool)
     ruin_age = np.full(n_simulations, np.nan)
@@ -310,11 +319,18 @@ def simulate_portfolio(
         wealth[ruined] = 0.0
 
         # Record wealth in today's purchasing power
-        paths[:, month + 1] = (
-            wealth / (1 + monthly_inflation) ** (month + 1)
-        )
+        if store_paths:
+            paths[:, month + 1] = (
+                wealth / (1 + monthly_inflation) ** (month + 1)
+            )
 
-    final_real_wealth = paths[:, -1]
+    
+    final_real_wealth = (
+        paths[:, -1]
+        if store_paths
+        else wealth / (1 + monthly_inflation) ** months
+    )
+
 
     result = {
         "Ruin Probability (%)": 100 * ruined.mean(),

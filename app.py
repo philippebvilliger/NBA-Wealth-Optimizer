@@ -526,7 +526,8 @@ def simulate(
     age_retirement,
     wealth_now,
     contribution,
-    simulations
+    simulations,
+    store_paths=True
 ):
     result, paths, ruin_age = rs.simulate_portfolio(
         portfolio_weights=np.asarray(weights),
@@ -537,7 +538,8 @@ def simulate(
         initial_wealth=wealth_now,
         annual_contribution=contribution,
         n_simulations=simulations,
-        seed=42
+        seed=42,
+        store_paths=store_paths
     )
 
     return result, paths, ruin_age
@@ -553,7 +555,7 @@ def run_simulation(weights, **kwargs):
 def simulate_summary(weights, **kwargs):
     # Same simulation, but only the summary is kept in the cache
     # (the full wealth paths are large and not needed for the search).
-    result, _, _ = simulate(weights, **kwargs)
+    result, _, _ = simulate(weights, **kwargs, store_paths=False)
     return result
 
 
@@ -1094,7 +1096,8 @@ def run_spending_sensitivity(
             initial_wealth=wealth_now,
             annual_contribution=contribution,
             n_simulations=simulations,
-            seed=42
+            seed=42,
+            store_paths=False
         )
 
         probabilities.append(

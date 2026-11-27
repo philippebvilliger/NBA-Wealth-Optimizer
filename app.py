@@ -543,7 +543,7 @@ def simulate(
     return result, paths, ruin_age
 
 
-@st.cache_data(show_spinner=False, max_entries=4)
+@st.cache_data(show_spinner=False, max_entries=1)
 def run_simulation(weights, **kwargs):
     return simulate(weights, **kwargs)
 
@@ -996,7 +996,7 @@ with tab_compare:
     comparison = {}
     with st.spinner("Simulating all portfolios..."):
         for name, weights in compare_set.items():
-            res, pth, _ = run_simulation(weights, **sim_args)
+            res, pth, _ = simulate(weights, **sim_args)
             comparison[name] = (res, np.median(pth, axis=0) / 1e6)
 
     html('<div class="section-title">Median real wealth by strategy</div>')

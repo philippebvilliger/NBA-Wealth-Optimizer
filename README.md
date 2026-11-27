@@ -1,4 +1,11 @@
+
 ## Installation
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
 
 ## Launch the Application
 
@@ -32,3 +39,4 @@ The results are already available in the `data/` directory. To regenerate all re
 9. `inflation_sensitivity.py`: Inflation sensitivity analysis (2%, 2.5%, and 3.5%).
 10. `return_sensitivity.py`: Expected return sensitivity analysis (−1 and −2 percentage points).
 11. `objective_selection.py`: Portfolio selection based on the client's financial objective (maximum 10% probability of ruin with annual spending of $750,000) and determination of a sustainable spending level
+

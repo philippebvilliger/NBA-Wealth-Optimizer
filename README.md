@@ -1,4 +1,4 @@
-# Projet QARM
+# Project QARM
 
 ## Installation
 

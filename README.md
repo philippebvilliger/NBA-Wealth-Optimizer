@@ -1,4 +1,3 @@
-
 ## Installation
 
 Install the required dependencies:
@@ -8,6 +7,10 @@ pip install -r requirements.txt
 ```
 
 ## Launch the Application
+
+```bash
+streamlit run app.py
+```
 
 Then open [http://localhost:8501](http://localhost:8501).
 

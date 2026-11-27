@@ -344,6 +344,15 @@ html(f"""<style>
   background: var(--bg); }}
 .advice-title {{ font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; }}
 .advice p {{ margin: 4px 0; }}
+
+/* Make text readable in both red and green advice boxes */
+.advice,
+.advice .advice-title,
+.advice p,
+.advice p * {{
+    color: #202124 !important;
+}}
+
 .section-title {{ font-size: 1.15rem; font-weight: 700; margin: 6px 0 6px 0; }}
 </style>""")
 

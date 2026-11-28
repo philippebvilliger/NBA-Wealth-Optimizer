@@ -105,8 +105,27 @@ def style_figure(fig, height=420, y_title=None, x_title=None):
 
 
 
+
 def show_chart(fig):
+    if any(trace.type == "scatter" for trace in fig.data):
+        fig.update_layout(
+            margin=dict(l=100, r=30, t=55, b=80),
+            font=dict(color="#14213d", size=12),
+            legend=dict(font=dict(color="#14213d", size=12))
+        )
+        fig.update_xaxes(
+            automargin=True,
+            title_standoff=18,
+            tickfont=dict(color="#14213d")
+        )
+        fig.update_yaxes(
+            automargin=True,
+            title_standoff=18,
+            tickfont=dict(color="#14213d")
+        )
+
     st.plotly_chart(fig, width="stretch", config=PLOT_CONFIG, theme=None)
+
 
 
 
@@ -366,10 +385,14 @@ html(f"""<style>
     color: #14213d !important;
 }}
 
-/* Inactive navigation tabs */
-.stTabs [data-baseweb="tab"]:not([aria-selected="true"]) p {{
+
+/* Make inactive navigation tabs readable */
+.stTabs [role="tab"][aria-selected="false"],
+.stTabs [role="tab"][aria-selected="false"] * {{
     color: #14213d !important;
+    opacity: 1 !important;
 }}
+
 
 /* Explanatory notes, footer, toggles and expanders */
 .block-container [data-testid="stCaptionContainer"],

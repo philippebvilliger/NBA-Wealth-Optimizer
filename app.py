@@ -387,6 +387,15 @@ html(f"""<style>
 
 
 /* Make inactive navigation tabs readable */
+
+/* Make all four navigation tab labels more prominent */
+.stTabs [role="tab"],
+.stTabs [role="tab"] p,
+.stTabs [role="tab"] span {{
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+}}
+
 .stTabs [role="tab"][aria-selected="false"],
 .stTabs [role="tab"][aria-selected="false"] * {{
     color: #14213d !important;
@@ -401,6 +410,14 @@ html(f"""<style>
 .block-container [data-testid="stExpander"] summary,
 .block-container [data-testid="stExpander"] summary p {{
     color: #52514e !important;
+}}
+
+/* Make small explanatory text and footer slightly darker */
+.stApp [data-testid="stCaptionContainer"],
+.stApp [data-testid="stCaptionContainer"] p,
+.stApp [data-testid="stCaptionContainer"] * {{
+    color: #606060 !important;
+    opacity: 1 !important;
 }}
 
 </style>""")

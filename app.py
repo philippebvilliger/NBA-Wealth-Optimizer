@@ -104,8 +104,10 @@ def style_figure(fig, height=420, y_title=None, x_title=None):
     return fig
 
 
+
 def show_chart(fig):
-    st.plotly_chart(fig, width="stretch", config=PLOT_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOT_CONFIG, theme=None)
+
 
 
 def money(x):
@@ -354,6 +356,30 @@ html(f"""<style>
 }}
 
 .section-title {{ font-size: 1.15rem; font-weight: 700; margin: 6px 0 6px 0; }}
+
+/* Improve readability throughout the white dashboard */
+
+/* Section headings, portfolio tables and asset-class cards */
+.section-title,
+.cls,
+.tbl tbody td {{
+    color: #14213d !important;
+}}
+
+/* Inactive navigation tabs */
+.stTabs [data-baseweb="tab"]:not([aria-selected="true"]) p {{
+    color: #14213d !important;
+}}
+
+/* Explanatory notes, footer, toggles and expanders */
+.block-container [data-testid="stCaptionContainer"],
+.block-container [data-testid="stCaptionContainer"] p,
+.block-container [data-testid="stWidgetLabel"] p,
+.block-container [data-testid="stExpander"] summary,
+.block-container [data-testid="stExpander"] summary p {{
+    color: #52514e !important;
+}}
+
 </style>""")
 
 
